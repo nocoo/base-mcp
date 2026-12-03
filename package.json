@@ -61,7 +61,7 @@
     "zod": "^3.25.0 || ^4.0.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.6",
+    "@biomejs/biome": "2.6.9",
     "@modelcontextprotocol/sdk": "1.32.2",
     "@types/node": "^25.9.9",
     "@vitest/coverage-v8": "5.1.0",
