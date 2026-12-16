@@ -1,8 +1,7 @@
 // Origin Validation for DNS Rebinding Protection
 
 export type OriginValidationResult =
-  | { valid: true }
-  | { valid: false; error: string; status: number };
+  { valid: true } | { valid: false; error: string; status: number };
 
 /**
  * Validate the Origin header for DNS rebinding protection.
