@@ -35,7 +35,7 @@ const metadata = getOAuthMetadata("https://my-app.example");
 
 ## 开发
 
-使用 pnpm 10.33.0 与 `pnpm-lock.yaml`；CI 使用 Node.js 26.12.1。
+使用 pnpm 10.33.0 与 `pnpm-lock.yaml`；CI 使用 Node.js 26.15.1。
 
 ```sh
 pnpm install --frozen-lockfile
