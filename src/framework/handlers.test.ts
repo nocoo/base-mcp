@@ -1,8 +1,13 @@
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "bun:test";
+
 import { createCrudHandlers } from "./handlers.js";
 import type { EntityConfig, EntityContext } from "./types.js";
 
 // Test utilities
+
+afterEach(() => {
+  vi.restoreAllMocks();
+});
 
 interface TestEntity {
   id: string;

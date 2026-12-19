@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
+
 import { getOAuthMetadata } from "./oauth-metadata.js";
 
 describe("getOAuthMetadata", () => {

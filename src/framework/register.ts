@@ -5,6 +5,7 @@
 
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
+
 import { createCrudHandlers } from "./handlers.js";
 import type { CustomToolConfig, EntityConfig, EntityContext } from "./types.js";
 
@@ -37,7 +38,7 @@ export function registerEntityTools<T extends { id: string }, TRepos = unknown>(
           }
         : {}),
     },
-    // biome-ignore lint/suspicious/noExplicitAny: MCP SDK tool overload cannot infer generic Args when schema is dynamic
+    // oxlint-disable-next-line @typescript-eslint/no-explicit-any -- MCP SDK tool overload cannot infer generic Args when schema is dynamic
     ((args: any) => handlers.handleList(ctx, args)) as any,
   );
 
@@ -47,7 +48,7 @@ export function registerEntityTools<T extends { id: string }, TRepos = unknown>(
     config.descriptions?.get ??
       `Get a single ${config.display} by id or slug (exactly one required).`,
     { id: z.string().optional(), slug: z.string().optional() },
-    // biome-ignore lint/suspicious/noExplicitAny: MCP SDK tool overload cannot infer generic Args when schema is dynamic
+    // oxlint-disable-next-line @typescript-eslint/no-explicit-any -- MCP SDK tool overload cannot infer generic Args when schema is dynamic
     ((args: any) => handlers.handleGet(ctx, args)) as any,
   );
 
@@ -57,7 +58,7 @@ export function registerEntityTools<T extends { id: string }, TRepos = unknown>(
       `create_${config.name}`,
       config.descriptions?.create ?? `Create a new ${config.display}.`,
       config.schemas?.create ?? {},
-      // biome-ignore lint/suspicious/noExplicitAny: MCP SDK tool overload cannot infer generic Args when schema is dynamic
+      // oxlint-disable-next-line @typescript-eslint/no-explicit-any -- MCP SDK tool overload cannot infer generic Args when schema is dynamic
       ((args: any) => handlers.handleCreate(ctx, args)) as any,
     );
   }
@@ -73,7 +74,7 @@ export function registerEntityTools<T extends { id: string }, TRepos = unknown>(
         slug: z.string().optional(),
         ...(config.schemas?.update ?? {}),
       },
-      // biome-ignore lint/suspicious/noExplicitAny: MCP SDK tool overload cannot infer generic Args when schema is dynamic
+      // oxlint-disable-next-line @typescript-eslint/no-explicit-any -- MCP SDK tool overload cannot infer generic Args when schema is dynamic
       ((args: any) => handlers.handleUpdate(ctx, args)) as any,
     );
   }
@@ -85,7 +86,7 @@ export function registerEntityTools<T extends { id: string }, TRepos = unknown>(
       config.descriptions?.delete ??
         `Delete a ${config.display} by id or slug (exactly one required). Irreversible.`,
       { id: z.string().optional(), slug: z.string().optional() },
-      // biome-ignore lint/suspicious/noExplicitAny: MCP SDK tool overload cannot infer generic Args when schema is dynamic
+      // oxlint-disable-next-line @typescript-eslint/no-explicit-any -- MCP SDK tool overload cannot infer generic Args when schema is dynamic
       ((args: any) => handlers.handleDelete(ctx, args)) as any,
     );
   }
@@ -103,7 +104,7 @@ export function registerCustomTool<TRepos = unknown>(
     tool.name,
     tool.description,
     tool.schema.shape,
-    // biome-ignore lint/suspicious/noExplicitAny: MCP SDK tool overload cannot infer generic Args when schema is dynamic
+    // oxlint-disable-next-line @typescript-eslint/no-explicit-any -- MCP SDK tool overload cannot infer generic Args when schema is dynamic
     ((args: any) => tool.handler(ctx, args)) as any,
   );
 }

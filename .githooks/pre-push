@@ -1,0 +1,4 @@
+#!/bin/sh
+set -e
+bun run build && bun run test:coverage && bun run format && bun run lint && bun run typecheck
+osv-scanner scan --lockfile=bun.lock --config=osv-scanner.toml

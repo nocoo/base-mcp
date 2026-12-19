@@ -4,6 +4,7 @@
 // handleList, handleGet, handleCreate, handleUpdate, handleDelete
 
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
+
 import { projectFields } from "./projection.js";
 import type { IdOrSlug } from "./resolve.js";
 import { isResolveError, resolveEntity } from "./resolve.js";
@@ -41,7 +42,6 @@ export function createCrudHandlers<T extends { id: string }, TRepos = unknown>(
     return resolveEntity(
       args,
       (id) => dataLayer.getById(ctx, id),
-      // biome-ignore lint/style/noNonNullAssertion: guarded by the truthiness check on the preceding line
       dataLayer.getBySlug ? (slug) => dataLayer.getBySlug!(ctx, slug) : async () => null,
       displayName,
     );

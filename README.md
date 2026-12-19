@@ -35,13 +35,12 @@ const metadata = getOAuthMetadata("https://my-app.example");
 
 ## 开发
 
-使用 pnpm 10.33.0 与 `pnpm-lock.yaml`；CI 使用 Node.js 26.15.1。
+使用 Bun 1.5.0 与 `bun.lock`；运行与发布目标为 Node.js >=26。
 
 ```sh
-pnpm install --frozen-lockfile
-pnpm run typecheck
-pnpm run lint
-pnpm run build
+bun install --frozen-lockfile
+bun run check
+bun run build
 ```
 
 `src/auth/` 管认证，`src/framework/` 管实体工具，`src/server/` 管服务创建，`src/testing/` 提供测试辅助。构建输出 `dist/` 与类型声明，`prepublishOnly` 会先构建。
@@ -49,20 +48,19 @@ pnpm run build
 ## 测试
 
 ```sh
-pnpm run test
-pnpm run test:coverage
+bun run test
+bun run test:coverage
 ```
 
-Vitest 检查认证辅助、实体 CRUD、投影和服务创建，使用假凭据与内存存储；当前仓库没有完整的真实 HTTP transport 验收流程。
+`bun test` 检查认证辅助、实体 CRUD、投影和服务创建，使用假凭据与内存存储；当前仓库没有完整的真实 HTTP transport 验收流程。
 
 ## 技术栈
 
-| 技术         | 用途                     |
-| ------------ | ------------------------ |
-| TypeScript   | 公共 API、类型声明与构建 |
-| MCP SDK、Zod | 协议接入与输入 schema    |
-| pnpm、Biome  | 依赖管理与静态检查       |
-| Vitest       | 模块行为与测试辅助验证   |
+| 技术         | 用途                         |
+| ------------ | ---------------------------- |
+| TypeScript   | 公共 API、类型声明与类型检查 |
+| MCP SDK、Zod | 协议接入与输入 schema        |
+| Bun 1.5      | 依赖管理、检查、构建与测试   |
 
 ## 文档
 

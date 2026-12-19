@@ -1,2 +1,0 @@
-pnpm run build && pnpm run test:coverage && pnpm run lint && pnpm run typecheck
-osv-scanner scan --lockfile=pnpm-lock.yaml --config=osv-scanner.toml

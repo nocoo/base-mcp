@@ -1,7 +1,7 @@
 // Entity-Driven MCP Framework — Type Definitions
 
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
-import type { ZodTypeAny, z } from "zod";
+import type { z, ZodTypeAny } from "zod";
 
 // Field projection
 

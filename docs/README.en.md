@@ -35,13 +35,12 @@ Register entity data adapters and connect the MCP SDK Streamable HTTP transport.
 
 ## Development
 
-Use pnpm 10.33.0 and `pnpm-lock.yaml`; CI uses Node.js 26.15.1.
+Use Bun 1.5.0 and `bun.lock`; runtime and publish target is Node.js >=26.
 
 ```sh
-pnpm install --frozen-lockfile
-pnpm run typecheck
-pnpm run lint
-pnpm run build
+bun install --frozen-lockfile
+bun run check
+bun run build
 ```
 
 `src/auth/` owns auth, `src/framework/` entity tools, `src/server/` server creation, and `src/testing/` test helpers. Builds emit `dist/` and declarations; `prepublishOnly` builds before publication.
@@ -49,20 +48,19 @@ pnpm run build
 ## Tests
 
 ```sh
-pnpm run test
-pnpm run test:coverage
+bun run test
+bun run test:coverage
 ```
 
-Vitest checks authentication helpers, entity CRUD, projection and server creation with fake credentials and in-memory stores. The repository does not yet provide complete real-HTTP transport acceptance tests.
+`bun test` checks authentication helpers, entity CRUD, projection and server creation with fake credentials and in-memory stores. The repository does not yet provide complete real-HTTP transport acceptance tests.
 
 ## Stack
 
-| Technology   | Role                                   |
-| ------------ | -------------------------------------- |
-| TypeScript   | Public API, declarations and builds    |
-| MCP SDK, Zod | Protocol integration and input schemas |
-| pnpm, Biome  | Dependencies and static checks         |
-| Vitest       | Module behavior and test-helper checks |
+| Technology   | Role                                       |
+| ------------ | ------------------------------------------ |
+| TypeScript   | Public API, declarations and type checks   |
+| MCP SDK, Zod | Protocol integration and input schemas     |
+| Bun 1.5      | Dependencies, lint/format, builds & tests  |
 
 ## Documentation
 

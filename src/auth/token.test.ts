@@ -1,10 +1,11 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "bun:test";
+
 import {
   extractBearerToken,
   generateToken,
   hashToken,
-  type TokenStore,
   tokenPreview,
+  type TokenStore,
   validateMcpToken,
 } from "./token.js";
 

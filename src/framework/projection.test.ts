@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
+
 import { projectFields } from "./projection.js";
 import type { ProjectionConfig } from "./types.js";
 

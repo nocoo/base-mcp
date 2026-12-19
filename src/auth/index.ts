@@ -5,11 +5,7 @@ export {
   type OAuthMetadata,
   type OAuthMetadataOptions,
 } from "./oauth-metadata.js";
-export {
-  isLoopbackHost,
-  type OriginValidationResult,
-  validateOrigin,
-} from "./origin.js";
+export { isLoopbackHost, type OriginValidationResult, validateOrigin } from "./origin.js";
 export {
   generateCodeChallenge,
   generateCodeVerifier,
