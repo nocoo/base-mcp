@@ -21,7 +21,7 @@ Docs: [README](README.md) · [Integration Guide](docs/integration.md) · [Retros
 
 ## Quality Exceptions
 
-Follows `system1-quality` ([quality-slots.yml](.github/workflows/quality-slots.yml), `base-ci v2026.28`; `quality / Z1: Gate` required on `main`; local `npm publish` only).
+Follows `system1-quality` ([quality-slots.yml](.github/workflows/quality-slots.yml), `base-ci v2026.29`; `quality / Z1: Gate` required on `main`; local `npm publish` only).
 
 - `L2 Runtime`: `N/A` (Node library, not a Worker); `L4 E2E`: `N/A` (no UI); `L3 Integration`: `planned` (HTTP transport); `P1 Package`: `planned` (pack gate).
 - `L1 Unit`: aggregate LCOV >=90% lines/functions via `bun-test` `lcov_gate.ts` (`source-globs: src/**/*.ts`, excluding `*.test.ts`, `*.d.ts`, `src/**/types.ts`, `src/**/index.ts`); Bun LCOV emits no `BRF/BRH` branch records. `bun:test/no-focused-tests` and `bun:test/no-disabled-tests` error in `bun lint`.
